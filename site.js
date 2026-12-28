@@ -23,7 +23,7 @@ const steps = $$('.steps > div'), pics = $$('.stick img'); if (steps.length) { l
 const big = $('footer .big'); if (big && !calm) { const L = $$('span', big); big.addEventListener('pointermove', (e) => L.forEach((s) => { const r = s.getBoundingClientRect(), d = (e.clientX - r.left - r.width / 2) / innerWidth, k = Math.max(0, 1 - Math.abs(d) * 6); s.style.transform = `translateY(${-k * 22}%) rotate(${-Math.sign(d) * k * 12}deg)`; })); big.addEventListener('pointerleave', () => L.forEach((s) => { s.style.transform = ''; })); }
 
 /* the mess: real falling letters you can grab and throw, and a button that puts them back in order */
-const box = $('.letters'); if (box) (async () => {
+const box = $('.letters'); if (box && window.Matter) (async () => {
   await document.fonts.load('900 100px Rubik', 'BALGNMES'); const TEXT = [...'BALAGAN', ...'GAMES'], COL = ['#ffffff', '#ffffff', '#8d9196', '#ffffff', '#6f7379', '#ffffff', '#c6c8cb', '#54585d', '#ffffff', '#6f7379', '#ffffff', '#a2a5aa'];
   const btn = $('.tidy'), c = document.createElement('canvas').getContext('2d'); let W, H, items = [], engine, walls, neat = calm, grab = null, raf = 0, visible = true, size = 0;
   const M = window.Matter;
